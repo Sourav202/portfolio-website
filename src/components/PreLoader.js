@@ -1,37 +1,31 @@
-import React, { useEffect, useState, useRef } from 'react';
-import './preloader.css';
+import React, { useEffect, useState } from "react";
+import "./preloader.css";
 
-const Preloader = ({ children }) => {
-  const preloaderRef = useRef(null); 
-  const [textIndex, setTextIndex] = useState(0); 
-  const [isVisible, setIsVisible] = useState(true);
-
+const Preloader = () => {
+  const [isVisible, setVisible] = useState(
+    () =>
+      !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   useEffect(() => {
-    const textElements = document.querySelectorAll('.texts-container span');
-
-    if (textElements.length > 0 && textIndex < textElements.length) {
-      const interval = setInterval(() => {
-        if (textElements[textIndex]) {
-          textElements[textIndex].classList.add('show'); 
-        }
-        setTextIndex((prev) => prev + 1);
-      }, 600); 
-
-      return () => clearInterval(interval); 
-    } else if (textIndex >= textElements.length) {
-      setTimeout(() => {
-        if (preloaderRef.current) {
-          preloaderRef.current.classList.add('hidden'); 
-        }
-        setTimeout(() => setIsVisible(false), 1000); 
-      }, 1600);
+    if (!isVisible) return;
+    const timer = setTimeout(() => setVisible(false), 1500);
+    function skip() {
+      setVisible(false);
     }
-  }, [textIndex]);
-
+    window.addEventListener("keydown", skip);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", skip);
+    };
+  }, [isVisible]);
   return (
     <>
       {isVisible && (
-        <div className="preloader" ref={preloaderRef}>
+        <div
+          className="preloader"
+          onClick={() => setVisible(false)}
+          aria-hidden="true"
+        >
           <div className="texts-container">
             <span>Welcome,</span>
             <span>to Sourav's</span>
@@ -39,7 +33,6 @@ const Preloader = ({ children }) => {
           </div>
         </div>
       )}
-      {children}
     </>
   );
 };

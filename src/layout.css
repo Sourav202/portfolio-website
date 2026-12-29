@@ -1,0 +1,184 @@
+html,
+body {
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+html {
+  scroll-padding-top: var(--navbar-height);
+}
+.white-rectangle {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+#navbar {
+  padding: 0.3rem 3%;
+  min-height: 4rem;
+}
+#navbar .toggle-icon {
+  margin: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+}
+#navbar li {
+  margin: 0 0.45rem;
+  padding: 0.45rem 0.7rem;
+}
+#navbar .desktop-nav {
+  flex-wrap: wrap;
+  gap: 0.3rem 0;
+}
+#navbar .hamburger {
+  margin: 0;
+  width: 45px;
+  flex-shrink: 0;
+}
+#navbar .hamburger .bar,
+#navbar .hamburger::before,
+#navbar .hamburger::after {
+  margin-inline: 0;
+}
+.mobile-nav {
+  top: var(--navbar-height);
+  height: calc(100dvh - var(--navbar-height));
+  padding: 1rem 0;
+}
+main {
+  max-width: 108rem;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+section {
+  display: flow-root;
+}
+section:not(#home) {
+  padding-block: 2rem;
+}
+.projects-header,
+.experience-header,
+.about-header,
+.about-heading,
+.contact-header {
+  margin-top: 0;
+  padding-top: 0;
+}
+.home-container {
+  min-height: calc(100svh - var(--navbar-height));
+  justify-content: center;
+  overflow: visible;
+}
+.home-image {
+  width: min(40%, 500px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.home-text {
+  max-width: 50rem;
+}
+.blob-home svg {
+  height: 100%;
+  width: 100%;
+  transform: scale(1.23);
+}
+.typing-wrapper {
+  min-height: 1.6em;
+}
+.project-description {
+  margin: 0 0 1rem;
+}
+.project-card,
+.project-content,
+.timeline-content,
+.contact-info,
+.section-content {
+  min-width: 0;
+  max-width: 100%;
+}
+.projects-container {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+}
+.experience-role {
+  white-space: normal;
+  overflow: visible;
+}
+.os-icon:focus + .os-icon-tooltip {
+  display: block;
+  opacity: 1;
+}
+.social-links img {
+  width: min(6rem, 21vw);
+  height: auto;
+  aspect-ratio: 1;
+}
+.contact-animation {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+#contact {
+  min-height: calc(100svh - var(--navbar-height));
+}
+.container-dark main a {
+  color: #ff94bd;
+}
+.preloader {
+  cursor: pointer;
+  animation: wipe-up 0.8s 1.4s forwards;
+}
+.texts-container span {
+  animation: welcome 0.5s forwards;
+}
+.texts-container span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.texts-container span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+@keyframes welcome {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 1280px) and (min-width: 821px) {
+  .timeline::before {
+    left: 50%;
+  }
+  .timeline-dot {
+    z-index: 2;
+  }
+  .timeline-item:nth-child(odd) .timeline-content {
+    margin-left: 0;
+  }
+  .timeline-item:nth-child(even) .timeline-content {
+    margin-right: 0;
+  }
+}
+@media (max-width: 768px) {
+  .home-image {
+    margin: 1rem 0;
+    width: min(65%, 350px);
+  }
+  .home-text {
+    max-width: 100%;
+  }
+  .blob-home svg {
+    transform: scale(1.55);
+  }
+  .contact-info,
+  .about-container {
+    padding: 1rem;
+  }
+  .typing-wrapper {
+    min-height: 3em;
+  }
+  .contact-animation {
+    flex: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -36,12 +36,7 @@
   justify-content: space-between;
   height: 100%; 
 }
-.project-card:hover {
-  transform: scale(1.05); 
-  transition: transform 0.2s ease, box-shadow 0.2s ease; 
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); 
-  border: 0.2rem solid #f5427d; 
-}
+
 .project-image {
   border-radius: 0.33rem;
   width: 100%;
