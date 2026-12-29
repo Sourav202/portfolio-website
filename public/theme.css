@@ -1,0 +1,50 @@
+@font-face {
+  font-family: Anton;
+  src: url(fonts/anton-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url(fonts/space-grotesk-latin-wght-normal.woff2);
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  --font: "Space Grotesk", sans-serif;
+  --name-font: "Anton", Impact, sans-serif;
+  --violet: #6934ee;
+  --scale: 0.95;
+  --logo-opacity: 0.17;
+  --clr-light: #fff9f5;
+  --clr-dark: #17122b;
+  --clr-accent: #f43f70;
+  --pink: #f5427d;
+  --button-hover: #c43666;
+  --dark-background: #151129;
+  --light-blob-start: #ffd19d;
+  --light-blob-end: #9600ff;
+  --dark-blob-start: #283c78;
+  --dark-blob-end: #2c034e;
+}
+html {
+  font-size: calc(var(--scale) * 100%);
+}
+body,
+button {
+  font-family: var(--font);
+}
+#navbar > span {
+  font-family: var(--name-font);
+}
+#lightGradient stop:first-child {
+  stop-color: var(--light-blob-start);
+}
+#lightGradient stop:last-child {
+  stop-color: var(--light-blob-end);
+}
+#darkGradient stop:first-child {
+  stop-color: var(--dark-blob-start);
+}
+#darkGradient stop:last-child {
+  stop-color: var(--dark-blob-end);
+}

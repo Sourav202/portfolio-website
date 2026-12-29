@@ -1,23 +1,50 @@
-import React from 'react';
-import './about.css';
-import hobbiesImg from '../assets/about1.PNG';
-import journeyImg from '../assets/logo-carleton.png';
+import React from "react";
+import "./about.css";
+import hobbiesImg from "../assets/hiking.webp";
+import journeyImg from "../assets/logo-carleton.webp";
 
 const About = React.forwardRef((props, ref) => {
   return (
     <div>
       <div className="about-header" ref={ref}>
         <div className="about-container">
-          <h1 className="about-heading">All About Me</h1>
+          <h2 className="about-heading chapter">
+            <small>04</small>About
+          </h2>
           <section className="about-section">
             <div className="section-image">
-              <img src={journeyImg} alt="Academic Journey" />
+              <img
+                loading="lazy"
+                width="1200"
+                height="587"
+                src={journeyImg}
+                alt="Academic Journey"
+              />
             </div>
             <div className="section-content">
               <h2>Academic Journey</h2>
               <p>
-                As a fourth-year Computer Science student at&nbsp;
-                <a href="https://carleton.ca/" target="_blank" rel="noopener noreferrer">Carleton University</a>, I am pursuing an Honours Bachelor of Computer Science with a specialization in Artificial Intelligence and Machine Learning. In addition, I am enhancing my analytical and problem-solving skills through a complementary minor in Mathematics, providing a strong foundation for complex computational challenges associated with this field
+                I am in my fourth year of Honours Computer Science at{" "}
+                <a
+                  href="https://carleton.ca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Carleton University
+                </a>
+                . I am specializing in AI and machine learning and picked up a
+                minor in mathematics along the way as well.
+              </p>
+              <p>
+                I got into coding through{" "}
+                <a
+                  href="https://www.vexrobotics.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  VEX Robotics
+                </a>
+                . My team, 99000X, won the Design and Build Awards.
               </p>
             </div>
           </section>
@@ -25,15 +52,25 @@ const About = React.forwardRef((props, ref) => {
           {/* Hobbies and Interests Section */}
           <section className="about-section">
             <div className="section-image">
-              <img src={hobbiesImg} alt="Hobbies and Interests" />
+              <img
+                loading="lazy"
+                width="1536"
+                height="2048"
+                className="hiking-photo"
+                src={hobbiesImg}
+                alt="Two hikers looking out over the forest from a rocky overlook"
+              />
             </div>
             <div className="section-content">
               <h2>Hobbies and Interests</h2>
               <p>
-                I enjoy engaging in a diverse range of activities that fuel both my physical and creative interests. I am involved in the Carleton University Badminton Club and regularly work out at the gym. On the creative side, I am passionate about videography and editing, where I use the Adobe Creative Suite to bring my ideas to life. Beyond these, I have had the honor of competing internationally, earning second place in the&nbsp;
-                <a href="https://www.getmistified.com/" target="_blank" rel="noopener noreferrer">MIST International Film Competition</a> 
-                &nbsp;for my video editing and storytelling skills, and receiving the Design and Build Awards with my&nbsp;
-                <a href="https://www.vexrobotics.com/" target="_blank" rel="noopener noreferrer">VEX Robotics</a> team (99000X ~(˘▾ ˘~)), which showcased my ability to innovate and sparked my continuous interest in coding
+                Outside of class, I play sports, work out regularly at the gym,
+                and enjoy playing card games and video games. If you play JRPGs, you might be able to tell what my theme is based on 🃏
+              </p>
+              <p>
+                I also enjoy filming, editing, and entering video contests. It
+                all ties in nicely with my love of getting out of the house and
+                spending time with friends and family 📸 ⛰️
               </p>
             </div>
           </section>
