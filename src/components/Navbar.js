@@ -1,6 +1,6 @@
 import TorontoSky from "./TorontoSky";
 import { flushSync } from "react-dom";
-import devIcon from "../../public/android-chrome-192x192.png";
+import devIcon from "../assets/nav-logo.png";
 const items = ["home", "experience", "projects", "about", "contact"];
 import React, { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
