@@ -140,3 +140,17 @@
     padding-bottom: 2rem;
   }
 }
+
+/* Paint an opaque halo behind each glyph without narrowing its strokes. */
+.timeline-content > :is(h2, h3, p) > span {
+  -webkit-text-stroke: calc(2 * var(--text-outline)) var(--panel);
+  paint-order: stroke fill;
+}
+@supports not (paint-order: stroke fill) {
+  .timeline-content > :is(h2, h3, p) > span {
+    -webkit-text-stroke: 0;
+    text-shadow: 1px 0 var(--panel), -1px 0 var(--panel),
+      0 1px var(--panel), 0 -1px var(--panel), 1px 1px var(--panel),
+      -1px -1px var(--panel), -1px 1px var(--panel), 1px -1px var(--panel);
+  }
+}

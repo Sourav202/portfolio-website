@@ -10,3 +10,6 @@ root.render(
   </React.StrictMode>
 );
 
+
+import "./bunny";
+import "./bunny.css";

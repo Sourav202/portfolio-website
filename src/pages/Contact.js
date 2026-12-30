@@ -1,21 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Lottie from "lottie-react";
 import ani from "../animations/animation2.json";
-import linkedin from "../assets/contact.webp";
-import github from "../assets/contact2.webp";
-import devpost from "../assets/contact3.webp";
-import resume from "../documents/Sourav Minhas Resume.pdf";
+import { email, profiles, resume } from "../contactInfo";
 import "./contact.css";
-
-const email = "souravsminhas@gmail.com";
-const profiles = [
-  ["LinkedIn", "https://www.linkedin.com/in/souravminhas/", linkedin],
-  ["GitHub", "https://github.com/Sourav202", github],
-  ["Devpost", "https://devpost.com/souravminhas202", devpost],
-];
-
 export default function Contact() {
-  const [showOptions, setShowOptions] = useState(false);
   const [status, setStatus] = useState("");
   useEffect(() => {
     if (!status) return;
@@ -45,22 +33,22 @@ export default function Contact() {
   return (
     <div className="contact-page">
       <h2 className="contact-heading chapter">
-        <small>05</small>Contact
+        <small>05</small>
+        <span>Contact</span>
       </h2>
       <div className="contact-container">
         <div className="reach">
-          <div id="email-address">{email}</div>
-          <div className="email-actions">
+          <div className="address-row">
+            <a id="email-address" href={"mailto:" + email}>
+              {email}
+            </a>
             <button
+              className="copy-icon"
+              title="Copy email"
+              aria-label="Copy email"
               type="button"
-              className="compose"
-              aria-controls="email-options"
-              aria-expanded={showOptions}
-              onClick={() => setShowOptions(!showOptions)}
+              onClick={copyEmail}
             >
-              Email me <span aria-hidden="true">{showOptions ? "⌃" : "⌄"}</span>
-            </button>
-            <button type="button" onClick={copyEmail}>
               <svg
                 aria-hidden="true"
                 width="18"
@@ -73,11 +61,11 @@ export default function Contact() {
                 <rect x="8" y="8" width="13" height="13" rx="2" />
                 <path d="M16 5V3H3v13h2" />
               </svg>
-              Copy email
             </button>
           </div>
-          <div id="email-options" hidden={!showOptions}>
+          <div className="email-actions">
             <a
+              className="compose"
               href={
                 "https://mail.google.com/mail/?view=cm&fs=1&to=" +
                 encodeURIComponent(email)
@@ -97,7 +85,6 @@ export default function Contact() {
             >
               Outlook ↗
             </a>
-            <a href={"mailto:" + email}>Default mail app ↗</a>
           </div>
           <div className="copy-status" role="status">
             {status}

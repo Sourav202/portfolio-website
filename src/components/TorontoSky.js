@@ -128,6 +128,84 @@ export default function TorontoSky({ night }) {
         strokeWidth="2"
         d="M221 348h29m-24 6h26m-18 7h9m-20 8h25m-17 9h14m-18 12h13m-10 10h17m-14 15h8"
       />
+      <g className="fleet">
+        {night ? (
+          <g transform="translate(268 404) scale(1.185 0.78)">
+            <g className="cruise">
+              <path d="M-105 0h159l-39 3h-83zm32 9h68l-38 3z" fill="#baa7ff" />
+              <path d="M-33 6h40l-27 3zm6 9h19l-11 2z" fill="#ffcd85" />
+              <g className="bob">
+                <path
+                  d="M-68-13h17l10-17h12l7-10h12l13 10 19 14 50-6L46 0H-57Z"
+                  fill="#17122b"
+                />
+                <path d="M-38-26h33l14 9h-53Z" fill="#ffdb98" />
+                <path
+                  d="M-26-27l-2 12h4l2-12zm15 0 3 12h4l-3-12z"
+                  fill="#17122b"
+                />
+                <path d="M-64-11h63l62-7-8 5-55 6h-59Z" fill="#9273d9" />
+                <circle cx="-15" cy="-42" r="2.5" fill="#ffdb98" />
+                <path
+                  fill="#ffdb98"
+                  d="M-49-5h6v2h-6zm13 0h6v2h-6zm13 0h6v2h-6zm13 0h6v2h-6zm14 0h6v2H4zm14-1h6v2h-6zm14-1h6v2h-6z"
+                />
+                <path fill="#ffe3a2" d="M-23-34l3-4h8l5 4z" />
+                <g fill="#ffe3a2">
+                  <circle cx="-61" cy="-14" r="1.9" />
+                  <circle cx="60" cy="-22" r="1.9" />
+                </g>
+              </g>
+              <path
+                fill="#ffd699"
+                opacity=".8"
+                d="M-56 5h13l-9 2zm72 1h27L24 8zm-14 6h18L6 14zm-22 8h9l-7 2z"
+              />
+            </g>
+          </g>
+        ) : (
+          <>
+            <g transform="translate(143 379) scale(0.5175)">
+              <g className="cruise">
+                <path fill="#ffd2c7" d="M-88 1h146l-64 3h-46zm28 8h51l-32 2z" />
+                <g className="bob" fill="#52328a">
+                  <path d="M-58-15Q-9-4 59-17Q46 0 25 0H-30Q-46 0-58-15" />
+                  <circle cx="-7" cy="-24" r="5" />
+                  <circle cx="-12" cy="-28" r="3.5" />
+                  <path d="M-22-8l9-12h7l9 6 11-3 1 3-14 4-8-3-3 6Z" />
+                  <path d="M19-25L7-3 4-1 1 8 9 2 10-3 22-24Z" />
+                  <path fill="#ff85a4" d="M-45-11Q0-5 46-13L31-9Q3-5-40-9Z" />
+                </g>
+              </g>
+            </g>
+            <g transform="translate(233 417) scale(0.75)">
+              <g className="cruise">
+                <path fill="#ffd2c7" d="M-88 1h146l-64 3h-46zm28 8h51l-32 2z" />
+                <g className="bob" fill="#271a63">
+                  <path d="M-58-15Q-9-4 59-17Q46 0 25 0H-30Q-46 0-58-15" />
+                  <circle cx="-12" cy="-26" r="5.6" />
+                  <path d="M-19-28h15l4 2h-19Z" fill="#ffae73" />
+                  <path d="M-22-8l5-13h9l8 6 10-5 2 3-12 7-9-3 1 6Z" />
+                  <path d="M17-27L-6-5l-5 2-7 9 11-5 3-5 23-21Z" />
+                  <path fill="#ff85a4" d="M-45-11Q0-5 46-13L31-9Q3-5-40-9Z" />
+                </g>
+              </g>
+            </g>
+            <g transform="translate(337 384) scale(0.615)">
+              <g className="cruise">
+                <path fill="#ffd2c7" d="M-88 1h146l-64 3h-46zm28 8h51l-32 2z" />
+                <g className="bob" fill="#392378">
+                  <path d="M-58-15Q-9-4 59-17Q46 0 25 0H-30Q-46 0-58-15" />
+                  <circle cx="-16" cy="-27" r="5" />
+                  <path d="M-19-30Q-26-32-26-23L-30-18Q-20-17-19-26ZM-22-8l1-14h9l5 6 15-7 1 3-17 10-5-4 3 7Z" />
+                  <path d="M12-28L-19-6 -25-5 -32 2 -21 0 -17-4 14-26Z" />
+                  <path fill="#ff85a4" d="M-45-11Q0-5 46-13L31-9Q3-5-40-9Z" />
+                </g>
+              </g>
+            </g>
+          </>
+        )}
+      </g>
       <path d="M-15 364q167 149 349 85t254 -12v125H0z" fill="#271a63" />
       <path
         d="M-5 404q95 78 237 64T566 354"

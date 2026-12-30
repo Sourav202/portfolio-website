@@ -14,7 +14,8 @@
   --name-font: "Anton", Impact, sans-serif;
   --violet: #6934ee;
   --scale: 0.95;
-  --logo-opacity: 0.17;
+  --logo-opacity: 0.5;
+  --text-outline: 0.12em;
   --clr-light: #fff9f5;
   --clr-dark: #17122b;
   --clr-accent: #f43f70;

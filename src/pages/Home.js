@@ -1,4 +1,11 @@
-import devIcon from "../../public/android-chrome-192x192.png";
+import { email, profiles, resume } from "../contactInfo";
+function animateName(event) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const el = event.currentTarget;
+  el.style.animation = "none";
+  void el.offsetWidth;
+  el.style.animation = "var(--motion) .52s ease-in-out";
+}
 import React, { useEffect, useState, forwardRef } from "react";
 import "./home.css";
 import pic from "../assets/profile.webp";
@@ -6,11 +13,13 @@ import pic from "../assets/profile.webp";
 const phrases = [
   "ML Engineer.",
   "Software Developer.",
+  "Quality Engineer.",
+  "Platform Validation Engineer.",
   "Game Developer.",
   "Web Developer.",
 ];
 
-const Home = forwardRef(({ setCurrentSection, theme }, ref) => {
+const Home = forwardRef(({ theme }, ref) => {
   const [index, setIndex] = useState(0);
   const [count, setCount] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -49,8 +58,8 @@ const Home = forwardRef(({ setCurrentSection, theme }, ref) => {
                 x2="0%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="rgb(258, 209, 157)" />
-                <stop offset="75%" stopColor="rgb(150, 0, 255)" />
+                <stop offset="34%" stopColor="rgb(258, 209, 157)" />
+                <stop offset="100%" stopColor="rgb(150, 0, 255)" />
               </linearGradient>
               <linearGradient
                 id="darkGradient"
@@ -59,8 +68,8 @@ const Home = forwardRef(({ setCurrentSection, theme }, ref) => {
                 x2="0%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="rgb(40, 60, 120)" />
-                <stop offset="75%" stopColor="rgb(44, 3, 78)" />
+                <stop offset="34%" stopColor="rgb(40, 60, 120)" />
+                <stop offset="100%" stopColor="rgb(44, 3, 78)" />
               </linearGradient>
             </defs>
             <path
@@ -85,12 +94,12 @@ const Home = forwardRef(({ setCurrentSection, theme }, ref) => {
         <div className="portrait">
           <img src={pic} alt="Sourav Minhas" className="home-image" />
         </div>
-        <span className="home-number" aria-hidden="true">01</span>
+        <span className="home-number" aria-hidden="true">
+          01
+        </span>
       </div>
       <div className="home-text">
-        <div className="intro">
-          <img className="dev-icon" src={devIcon} alt="" /> Hi, my name is
-        </div>
+        <div className="intro">Hi, my name is</div>
         <h1 className="home-heading">
           <span>Sourav</span> <span>Minhas</span>
         </h1>
@@ -101,22 +110,62 @@ const Home = forwardRef(({ setCurrentSection, theme }, ref) => {
           </span>
         </div>
         <p className="home-description">
-          Fourth-year computer science student @ Carleton University, i like to
-          code :)
+          I am a fourth-year computer science student at Carleton University.
+          Maybe you have previously run into me at{" "}
+          <strong onPointerEnter={animateName}>AMD</strong>,{" "}
+          <strong onPointerEnter={animateName}>RBC</strong>, or{" "}
+          <strong onPointerEnter={animateName}>Nokia</strong>. I code for fun :)
         </p>
-        <div className="home-buttons">
-          <button
-            className="home-button"
-            onClick={() => setCurrentSection("projects")}
+        <div className="home-buttons profile-buttons">
+          {[
+            profiles[1],
+            profiles[2],
+            profiles[0],
+            ["Email", "mailto:" + email],
+          ].map(([label, url, icon]) => (
+            <a
+              key={label}
+              href={url}
+              className="home-button"
+              target={icon ? "_blank" : undefined}
+              rel={icon ? "noopener noreferrer" : undefined}
+            >
+              {icon ? (
+                <img src={icon} alt="" width="17" height="17" />
+              ) : (
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M2 4H22V20H2Z M2 5L12 13L22 5" />
+                </svg>
+              )}
+              {label}
+            </a>
+          ))}
+          <a
+            className="home-button hero-resume"
+            href={resume}
+            download="Sourav Minhas Resume.pdf"
           >
-            Browse projects <span>↗</span>
-          </button>
-          <button
-            className="home-button"
-            onClick={() => setCurrentSection("contact")}
-          >
-            Get in touch <span>→</span>
-          </button>
+            Download Resume
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M12 3V16M6 10L12 16L18 10M3 16V21H21V16" />
+            </svg>
+          </a>
         </div>
       </div>
     </div>

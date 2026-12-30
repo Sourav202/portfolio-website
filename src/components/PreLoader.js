@@ -8,7 +8,7 @@ const Preloader = () => {
   );
   useEffect(() => {
     if (!isVisible) return;
-    const timer = setTimeout(() => setVisible(false), 1500);
+    const timer = setTimeout(() => setVisible(false), 2500);
     function skip() {
       setVisible(false);
     }
@@ -26,10 +26,11 @@ const Preloader = () => {
           onClick={() => setVisible(false)}
           aria-hidden="true"
         >
+          
           <div className="texts-container">
-            <span>Welcome,</span>
+            <span>Welcome</span>
             <span>to Sourav's</span>
-            <span>Portfolio.</span>
+            <span>Portfolio</span>
           </div>
         </div>
       )}

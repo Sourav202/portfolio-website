@@ -1,0 +1,114 @@
+
+#idle-grass {
+  position: fixed;
+  bottom: 3px;
+  width: clamp(23px, 2.4vw, 33px);
+  pointer-events: none;
+  z-index: 9999;
+  transform-origin: center bottom;
+  transform: translateX(-50%) scaleY(0);
+  transition: transform 0.23s ease;
+}
+#idle-grass svg {
+  display: block;
+}
+#idle-grass.sprout {
+  transform: translateX(-50%) scaleY(1);
+  transition: transform 0.35s cubic-bezier(0.2, 1.65, 0.45, 1);
+}
+#idle-bunny {
+  position: fixed;
+  bottom: 3px;
+  left: 0;
+  width: clamp(72px, 7.3vw, 102px);
+  pointer-events: none;
+  z-index: 10000;
+  transition: bottom 0.2s ease-in;
+  filter: drop-shadow(0 0 1px #fff);
+}
+#idle-bunny.leaving {
+  bottom: -115px;
+}
+#idle-bunny svg {
+  display: block;
+  overflow: visible;
+}
+#idle-bunny .face {
+  transform-origin: 59px 52px;
+  transition: transform 0.55s ease;
+}
+#idle-bunny .ear {
+  transform-origin: 71px 30px;
+  transition: transform 0.5s;
+}
+#idle-bunny.eating .face {
+  transform: translateY(3px) rotate(36deg);
+}
+#idle-bunny.eating .ear {
+  transform: rotate(-22deg);
+}
+#idle-bunny.eating .snout {
+  animation: chew 0.36s 0.55s infinite;
+}
+#idle-bunny .eye {
+  transform-origin: 80px 40px;
+  animation: blink 4.2s infinite;
+}
+#idle-bunny .paw {
+  transform-origin: 0 -10px;
+}
+#idle-bunny.walk .paw {
+  animation: stride 0.84s linear infinite;
+}
+#idle-bunny.walk .far {
+  animation-delay: -0.42s;
+}
+#idle-bunny.walk .rear {
+  animation-delay: -0.19s;
+}
+#idle-bunny.walk .rear.far {
+  animation-delay: -0.61s;
+}
+#idle-bunny.walk .ear {
+  animation: sway 0.84s ease-in-out infinite;
+}
+@keyframes stride {
+  0%,
+  100% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateY(-4px) rotate(-10deg);
+  }
+}
+@keyframes chew {
+  50% {
+    transform: translate(1px, 1.4px);
+  }
+}
+@keyframes blink {
+  0%,
+  93%,
+  99%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #idle-bunny,
+  #idle-bunny * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

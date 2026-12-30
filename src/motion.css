@@ -81,8 +81,8 @@ main > section {
   font-size: 0.93rem;
   padding: 0.7em 1em;
   transition:
-    transform 0.25s,
-    color 0.25s;
+    transform 0.13s,
+    color 0.13s;
 }
 
 /* Keep the hit area fixed and ripple only the background of one option. */
@@ -92,16 +92,18 @@ main > section {
   inset: 0 -0.08em;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 28% 30%, #ffd690 2%, transparent 58%),
-    linear-gradient(115deg, #ff89b6, #e7b1fd 76%, #c2b7ff);
-  background-size: 160% 140%;
+  background: linear-gradient(
+    180deg,
+    var(--bubble-base) 34%,
+    var(--bubble-end) 100%
+  );
+  background-size: 100% 108%;
   border-radius: 43% 57% 42% 58%/48% 41% 59% 52%;
   transform: scale(0.78) skew(-10deg);
   opacity: 0;
   transition:
-    opacity 0.15s,
-    transform 0.22s;
+    opacity 0.08s,
+    transform 0.11s;
 }
 :is(.tabs, .mobile-nav) button:hover::before,
 :is(.tabs, .mobile-nav):not(:has(button:hover)) button:focus-visible::before,
@@ -109,14 +111,14 @@ main > section {
   button[aria-current]::before {
   opacity: 1;
   transform: scale(1) skew(-10deg);
-  animation: flow 3.6s ease-in-out infinite alternate;
+  animation: flow 1.6s ease-in-out infinite alternate;
 }
 :is(.tabs, .mobile-nav) button:hover,
 :is(.tabs, .mobile-nav):not(:has(button:hover)) button:focus-visible,
 :is(.tabs, .mobile-nav):not(:has(button:hover, button:focus-visible))
   button[aria-current] {
-  color: #241434;
-  --number: #752050;
+  color: var(--bubble-text);
+  --number: var(--bubble-number);
 }
 @keyframes flow {
   0% {
@@ -180,14 +182,20 @@ main > section {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: radial-gradient(#32166647 1px, transparent 1.5px) 0 0/7px 7px, linear-gradient(145deg, #ffb08a 35%, var(--pink) 65%, var(--violet));
+  background:
+    radial-gradient(#32166647 1px, transparent 1.5px) 0 0/7px 7px,
+    linear-gradient(145deg, #ffb08a 35%, var(--pink) 65%, var(--violet));
   clip-path: polygon(67% 0, 100% 0, 100% 100%, 44% 100%);
 }
 .container-dark #home::before {
-  background: radial-gradient(#ccc0ff42 1px, transparent 1.4px) 0 0/12px 12px, linear-gradient(145deg, #414783 33%, #932e83 64%, #5032a6);
+  background:
+    radial-gradient(#ccc0ff42 1px, transparent 1.4px) 0 0/12px 12px,
+    linear-gradient(145deg, #414783 33%, #932e83 64%, #5032a6);
 }
 @media (max-width: 768px) {
-  #home::before { clip-path: polygon(0 0, 100% 0, 100% 29%, 0 12%); }
+  #home::before {
+    clip-path: polygon(0 0, 100% 0, 100% 29%, 0 12%);
+  }
 }
 .home-container {
   max-width: 94rem;
@@ -331,21 +339,6 @@ main > section {
 .portrait:hover img {
   filter: none;
   transform: scale(1.04);
-}
-.preloader {
-  background: #17122b;
-  animation: wipe-up 0.52s 0.94s forwards;
-}
-.texts-container span {
-  font: 400 clamp(2rem, 6vw, 7rem) var(--name-font);
-  text-transform: uppercase;
-}
-.texts-container span:nth-child(2) {
-  animation-delay: 0.16s;
-}
-.texts-container span:nth-child(3) {
-  animation-delay: 0.32s;
-  color: var(--pink);
 }
 .home-image {
   object-position: center 10%;
@@ -545,9 +538,11 @@ main .chapter {
 .container-dark .company-logo[data-brand="RBC"] {
   filter: grayscale(0.45) brightness(1.65);
 }
-.timeline-content:hover .company-logo {
-  opacity: calc(var(--logo-opacity) + 0.035);
-  transform: rotate(-12deg) scale(1.03);
+@media (hover: hover) {
+  .timeline-content:hover .company-logo {
+    opacity: calc(var(--logo-opacity) + 0.035);
+    transform: rotate(-12deg) scale(1.03);
+  }
 }
 .experience-company,
 .experience-duration {
@@ -715,14 +710,10 @@ main a {
     font-size: clamp(0.75rem, 3.3vw, 0.94rem);
   }
 
-
-
   main .chapter {
     font-size: min(11vw, 4rem);
   }
-  .texts-container {
-    padding-bottom: 0;
-  }
+
   .project-content {
     padding: 1rem;
   }
@@ -786,7 +777,8 @@ main a {
   grid-area: role;
 }
 .typing-wrapper:before {
-  content: "Software Developer.";
+  content: "Platform Validation Engineer.";
+  padding-right: 8px;
   visibility: hidden;
   font-weight: bold;
 }
@@ -1218,10 +1210,14 @@ html[data-navigation]::view-transition-new(portfolio-nav) {
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .orbit { animation: orbit-spin 65s linear infinite; }
+  .orbit {
+    animation: orbit-spin 65s linear infinite;
+  }
 }
 @keyframes orbit-spin {
-  to { rotate: 360deg; }
+  to {
+    rotate: 360deg;
+  }
 }
 .home-number {
   position: absolute;
@@ -1230,7 +1226,7 @@ html[data-navigation]::view-transition-new(portfolio-nav) {
   font: 400 clamp(3rem, 7vw, 7rem)/1 var(--name-font);
   color: white;
   transform: skew(-12deg) rotate(-4deg);
-  text-shadow: .05em .05em var(--clr-dark);
+  text-shadow: 0.05em 0.05em var(--clr-dark);
   pointer-events: none;
 }
 #home::after {
@@ -1238,10 +1234,201 @@ html[data-navigation]::view-transition-new(portfolio-nav) {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: repeating-linear-gradient(-31deg,transparent 0 7px,#fff6 7px 9px);
-  clip-path: polygon(100% 55%,100% 100%,51% 100%);
+  background: repeating-linear-gradient(
+    -31deg,
+    transparent 0 7px,
+    #fff6 7px 9px
+  );
+  clip-path: polygon(100% 55%, 100% 100%, 51% 100%);
 }
-.container-dark #home::after {opacity:.48}
-@media(max-width:768px){
-  #home::after {clip-path:polygon(100% 0,100% 26%,62% 0)}
+.container-dark #home::after {
+  opacity: 0.48;
+}
+@media (max-width: 768px) {
+  #home::after {
+    clip-path: polygon(100% 0, 100% 26%, 62% 0);
+  }
+}
+
+.address-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+#contact .copy-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+}
+#contact .copy-icon:hover,
+#contact .copy-icon:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+#contact .reach #email-address:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+@media (max-width: 380px) {
+  #contact #email-address {
+    font-size: 4.2vw;
+  }
+  .address-row {
+    gap: 0;
+  }
+}
+
+.home-description strong {
+  color: var(--ink);
+  font-weight: 800;
+  background: linear-gradient(
+    transparent 72%,
+    #f5427d55 72%,
+    #f5427d55 94%,
+    transparent 94%
+  );
+}
+.home-text .profile-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1rem;
+  width: min(100%, 22rem);
+  box-sizing: border-box;
+}
+.profile-buttons .home-button {
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  text-decoration: none;
+  font-size: 0.93rem;
+}
+.profile-buttons img {
+  background: white;
+  border-radius: 50%;
+  padding: 2px;
+  object-fit: contain;
+}
+.profile-buttons .home-button > * {
+  transform: skew(9deg);
+}
+@media (max-width: 820px) {
+  .home-text .profile-buttons {
+    margin-inline: auto;
+  }
+}
+@media (max-width: 370px) {
+  .profile-buttons .home-button {
+    font-size: 0.81rem;
+  }
+}
+
+.profile-buttons .hero-resume {
+  grid-column: 1/-1;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-sizing: border-box;
+}
+.home-description strong {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes amdLift {
+    45% {
+      transform: translate(2px, -4px) skew(-9deg);
+    }
+  }
+  @keyframes rbcPulse {
+    45% {
+      transform: scale(1.13);
+      background-color: #f5427d44;
+    }
+  }
+  @keyframes nokiaBuzz {
+    25%,
+    65% {
+      transform: rotate(-5deg);
+    }
+    45%,
+    80% {
+      transform: rotate(5deg);
+    }
+  }
+  .home-description strong:first-of-type {
+    --motion: amdLift;
+  }
+  .home-description strong:nth-of-type(2) {
+    --motion: rbcPulse;
+  }
+  .home-description strong:last-of-type {
+    --motion: nokiaBuzz;
+  }
+  .home-description strong:is(:hover, :active) {
+    animation: var(--motion) 0.52s ease-in-out;
+  }
+}
+@media (max-height: 740px) {
+  .home-text .profile-buttons {
+    row-gap: 10px;
+  }
+  .home-description {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav.is-active .cruise {
+    animation: lake-drift 12s ease-in-out infinite alternate;
+  }
+  .mobile-nav.is-active .bob {
+    animation: lake-bob 3s ease-in-out infinite alternate;
+    transform-origin: 0 0;
+  }
+  .fleet > g:nth-child(2) .bob {
+    animation-delay: -1.8s;
+  }
+  .fleet > g:nth-child(3) .bob {
+    animation-delay: -3s;
+  }
+  @keyframes lake-drift {
+    from {
+      translate: -24px;
+    }
+    to {
+      translate: 46px;
+    }
+  }
+  @keyframes lake-bob {
+    from {
+      transform: translateY(-2px) rotate(-2deg);
+    }
+    to {
+      transform: translateY(2px) rotate(2deg);
+    }
+  }
+}
+
+.container-light {
+  --bubble-base: #ffd19d;
+  --bubble-end: #9600ff;
+  --bubble-text: #17122b;
+  --bubble-number: #291144;
+}
+.container-dark {
+  --bubble-base: #283c78;
+  --bubble-end: #2c034e;
+  --bubble-text: #fff;
+  --bubble-number: #ffd19d;
 }

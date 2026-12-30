@@ -68,10 +68,10 @@ const Experience = forwardRef(({ setCurrentSection }, ref) => {
                     className="company-logo"
                     data-brand={item.company.split(",")[0]}
                   />
-                  <h2 className="experience-role">{item.role}</h2>
-                  <h3 className="experience-company">{item.company}</h3>
-                  <p className="experience-duration">{item.duration}</p>
-                  <p className="experience-description">{item.description}</p>
+                  <h2 className="experience-role"><span>{item.role}</span></h2>
+                  <h3 className="experience-company"><span>{item.company}</span></h3>
+                  <p className="experience-duration"><span>{item.duration}</span></p>
+                  <p className="experience-description"><span>{item.description}</span></p>
                 </div>
               </div>
             ))}
